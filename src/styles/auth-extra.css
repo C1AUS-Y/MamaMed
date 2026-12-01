@@ -1,0 +1,48 @@
+.auth-card .submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.password-hint {
+  font-size: 11px;
+  color: #8a9a97;
+  margin: -8px 0 0;
+}
+.form-notice {
+  font-size: 12px;
+  color: #397d75;
+  background: #edf7f3;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 0;
+}
+.password-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: -7px 0 0;
+  font-size: 11px;
+  color: #9a8885;
+}
+.rule.met,
+.field-valid {
+  color: #32836f;
+}
+.field-invalid {
+  display: block;
+  color: #b46058;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.field-valid {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.password-rules .rule {
+  transition: color 0.2s;
+}
+.auth-card input[aria-invalid='true'] {
+  border-color: #c77a70;
+}
