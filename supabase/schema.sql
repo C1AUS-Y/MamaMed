@@ -7,6 +7,13 @@ create table if not exists public.medicines (
   dose text not null,
   time text not null,
   instructions text default 'As prescribed',
+  frequency text not null default 'daily' check (frequency in ('daily','weekly','interval','custom')),
+  interval_value integer check (interval_value is null or interval_value > 0),
+  interval_unit text check (interval_unit is null or interval_unit in ('hours','days','weeks')),
+  days_of_week integer[] not null default '{}',
+  start_date date not null default current_date,
+  end_date date,
+  schedule_config jsonb not null default '{}'::jsonb,
   taken_today boolean not null default false,
   created_at timestamptz not null default now()
 );
